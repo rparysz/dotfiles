@@ -4,11 +4,26 @@
 	defaultBranch = main
 [core]
 	editor = nvim
+	# delta if installed, else less (keeps machines without delta working)
+	pager = command -v delta >/dev/null 2>&1 && exec delta || exec less -FRX
+[interactive]
+	diffFilter = command -v delta >/dev/null 2>&1 && exec delta --color-only || exec cat
+[delta]
+	navigate = true        # n / N jump between files in a diff
+	line-numbers = true
+	side-by-side = false   # toggle per command: git -c delta.side-by-side=true diff
+	syntax-theme = Visual Studio Dark+
+[merge]
+	conflictStyle = zdiff3
 [pull]
 	rebase = true
 [push]
 	autoSetupRemote = true
 [diff]
 	algorithm = histogram
+[alias]
+	ds = -c delta.side-by-side=true diff       # side-by-side diff
+	dss = -c delta.side-by-side=true diff --staged
+	lg = log --graph --oneline --decorate --all
 [include]
 	path = ~/.gitconfig.local

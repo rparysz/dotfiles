@@ -116,6 +116,28 @@ if [[ $- == *i* ]]; then
     fi
 fi
 
+if [[ $- == *i* ]]; then
+    # ── fzf: Ctrl-R history, Ctrl-T insert path, Alt-C cd ─────────────────
+    # fzf >= 0.48 has `fzf --bash`; older Debian/Ubuntu packages ship scripts instead.
+    if command -v fzf >/dev/null; then
+        if fzf --bash >/dev/null 2>&1; then
+            eval "$(fzf --bash)"
+        else
+            for _f in /usr/share/doc/fzf/examples/key-bindings.bash \
+                      /usr/share/doc/fzf/examples/completion.bash; do
+                [ -f "$_f" ] && . "$_f"
+            done
+            unset _f
+        fi
+        command -v fd >/dev/null && export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+        command -v fdfind >/dev/null && export FZF_DEFAULT_COMMAND='fdfind --type f --hidden --exclude .git'
+        export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+        export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+        export FZF_CTRL_T_OPTS="--preview 'head -100 {}'"
+        export FZF_ALT_C_OPTS="--preview 'ls -la {}'"
+    fi
+fi
+
 # ── Machine-specific ──────────────────────────────────────────────────
 # Toolchain paths, work proxies, anything that differs per machine.
 # Use path_append for toolchains that bundle their own cmake/ninja so the

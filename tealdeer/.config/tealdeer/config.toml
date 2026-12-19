@@ -1,0 +1,8 @@
+# tealdeer (tldr) — refresh the page cache automatically every 30 days.
+[updates]
+auto_update = true
+auto_update_interval_hours = 720
+
+[display]
+compact = false
+use_pager = false

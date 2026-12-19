@@ -81,6 +81,26 @@ else
     PROMPT="$_prompt_base %(!.#.\$) "
 fi
 
+# ── fzf: Ctrl-R history, Ctrl-T insert path, Alt-C cd ─────────────────
+# fzf >= 0.48 has `fzf --zsh`; older Debian/Ubuntu packages ship scripts instead.
+if command -v fzf >/dev/null; then
+    if fzf --zsh >/dev/null 2>&1; then
+        source <(fzf --zsh)
+    else
+        for _f in /usr/share/doc/fzf/examples/key-bindings.zsh \
+                  /usr/share/doc/fzf/examples/completion.zsh; do
+            [[ -f $_f ]] && source "$_f"
+        done
+        unset _f
+    fi
+    command -v fd >/dev/null && export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    command -v fdfind >/dev/null && export FZF_DEFAULT_COMMAND='fdfind --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+    export FZF_CTRL_T_OPTS="--preview 'head -100 {}'"
+    export FZF_ALT_C_OPTS="--preview 'ls -la {}'"
+fi
+
 # ── Plugins (syntax highlighting must be last) ────────────────────────
 [[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
     source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh

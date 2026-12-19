@@ -14,8 +14,11 @@ kitty, not Konsole; starship, zoxide, bat, eza and picocom are not installed.
 ```bash
 sudo dnf install -y \
   neovim tmux git ripgrep fd-find fzf lazygit btop \
-  zsh zsh-autosuggestions zsh-syntax-highlighting \
+  zsh zsh-autosuggestions zsh-syntax-highlighting git-delta tealdeer \
   kitty pandoc ImageMagick nodejs npm
+
+# profiling (optional): perf GUI, flame graphs, kernel tracing
+sudo dnf install -y perf hotspot inferno bpftrace
 ```
 
 ### Debian / Ubuntu / WSL
@@ -23,7 +26,7 @@ sudo dnf install -y \
 ```bash
 sudo apt update && sudo apt install -y \
   neovim tmux git ripgrep fd-find fzf lazygit btop \
-  zsh zsh-autosuggestions zsh-syntax-highlighting \
+  zsh zsh-autosuggestions zsh-syntax-highlighting git-delta tealdeer \
   pandoc imagemagick nodejs npm wslu
 ```
 
