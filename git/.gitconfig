@@ -21,9 +21,14 @@
 	autoSetupRemote = true
 [diff]
 	algorithm = histogram
+	tool = nvimdiff            # git difftool A B: each changed file in nvim -d
+[difftool]
+	prompt = false
+	trustExitCode = true       # :cq in nvim stops the remaining files
 [alias]
 	ds = -c delta.side-by-side=true diff       # side-by-side diff
 	dss = -c delta.side-by-side=true diff --staged
 	lg = log --graph --oneline --decorate --all
+	dt = difftool
 [include]
 	path = ~/.gitconfig.local

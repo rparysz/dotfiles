@@ -16,11 +16,12 @@ Browsing a repo's markdown in a browser? See **[docs/mdview.md](docs/mdview.md)*
 | `zsh` | `~/.zshrc` | mirrors `bash`: same PATH helpers (reads `~/.bashrc.local`), `md`, git prompt, fzf keys; menu completion, shared history, autosuggestions + syntax highlighting |
 | `git` | `~/.gitconfig` | portable settings, delta pager (falls back to less), `ds`/`dss`/`lg` aliases; identity via `~/.gitconfig.local` |
 | `tmux` | `~/.tmux.conf` | `Ctrl-a` prefix, prefixless key table, transparent panes, graphics passthrough |
-| `nvim` | `~/.config/nvim/` | LazyVim, vscode colorscheme (transparent), markdown rendering, inline images |
+| `nvim` | `~/.config/nvim/` | LazyVim, vscode colorscheme (transparent), markdown rendering, inline images, delta in git pickers |
 | `kitty` | `~/.config/kitty/` | font, background image, tint keybindings, `wallpapers/` |
 | `alacritty` | `~/.config/alacritty/` | fallback terminal |
 | `bin` | `~/.local/bin/`, `~/.local/lib/` | `kitty-bg`, `kitty-tint`, `mdview` |
 | `markdownlint` | `~/.markdownlint-cli2.yaml` | linter rules |
+| `lazygit` | `~/.config/lazygit/` | delta as diff pager |
 | `tealdeer` | `~/.config/tealdeer/` | `tldr` with monthly auto-update of the page cache |
 
 `wezterm/wezterm.lua` is tracked but **not** symlinked — WezTerm runs on the Windows side

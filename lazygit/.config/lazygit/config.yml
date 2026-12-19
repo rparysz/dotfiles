@@ -1,0 +1,7 @@
+# lazygit — diffs rendered by delta (settings from ~/.gitconfig [delta]).
+# Also used by LazyVim's <leader>gg: Snacks merges this file with its theme.
+# Without delta installed, lazygit falls back to its plain built-in diff.
+git:
+  paging:
+    colorArg: always
+    pager: delta --dark --paging=never
