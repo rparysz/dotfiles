@@ -13,7 +13,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$(realpath "$0")")" && pwd)"
 cd "$REPO"
 
-ALL=(bash git tmux nvim kitty alacritty bin markdownlint)
+ALL=(bash zsh git tmux nvim kitty alacritty bin markdownlint)
 DRY=0; UNLINK=0
 while [ $# -gt 0 ]; do
   case "$1" in

@@ -13,6 +13,7 @@ Browsing a repo's markdown in a browser? See **[docs/mdview.md](docs/mdview.md)*
 | Package | Links to | Contents |
 |---|---|---|
 | `bash` | `~/.bashrc`, `~/.bash_profile`, `~/.profile` | idempotent PATH helpers, `md` function, distro-agnostic git prompt |
+| `zsh` | `~/.zshrc` | mirrors `bash`: same PATH helpers (reads `~/.bashrc.local`), `md`, git prompt; menu completion, shared history, autosuggestions + syntax highlighting |
 | `git` | `~/.gitconfig` | portable settings; identity via `~/.gitconfig.local` |
 | `tmux` | `~/.tmux.conf` | `Ctrl-a` prefix, prefixless key table, transparent panes, graphics passthrough |
 | `nvim` | `~/.config/nvim/` | LazyVim, vscode colorscheme (transparent), markdown rendering, inline images |
@@ -25,7 +26,7 @@ Browsing a repo's markdown in a browser? See **[docs/mdview.md](docs/mdview.md)*
 and reads `%USERPROFILE%\.wezterm.lua`, which has to be copied rather than linked. See
 [docs/wezterm-wsl-setup.md](docs/wezterm-wsl-setup.md).
 
-Portable across both terminals: `bash`, `git`, `tmux`, `nvim`, `markdownlint`.
+Portable across both terminals: `bash`, `zsh`, `git`, `tmux`, `nvim`, `markdownlint`.
 Terminal-specific: `kitty` + `bin` (kitty only), `wezterm` (Windows/WSL only).
 
 ## Install

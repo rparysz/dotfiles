@@ -14,6 +14,7 @@ kitty, not Konsole; starship, zoxide, bat, eza and picocom are not installed.
 ```bash
 sudo dnf install -y \
   neovim tmux git ripgrep fd-find fzf lazygit btop \
+  zsh zsh-autosuggestions zsh-syntax-highlighting \
   kitty pandoc ImageMagick nodejs npm
 ```
 
@@ -22,6 +23,7 @@ sudo dnf install -y \
 ```bash
 sudo apt update && sudo apt install -y \
   neovim tmux git ripgrep fd-find fzf lazygit btop \
+  zsh zsh-autosuggestions zsh-syntax-highlighting \
   pandoc imagemagick nodejs npm wslu
 ```
 
