@@ -37,6 +37,23 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 bindkey -e
 
+# Keys bash gets from /etc/inputrc but zsh's emacs keymap leaves unbound —
+# without these, Ctrl-Arrow prints ";5D" etc. Sequences cover kitty, tmux
+# and WSL terminals.
+bindkey '^[[1;5C' forward-word          # Ctrl-Right
+bindkey '^[[1;5D' backward-word         # Ctrl-Left
+bindkey '^[[1;3C' forward-word          # Alt-Right
+bindkey '^[[1;3D' backward-word         # Alt-Left
+bindkey '^[[H'    beginning-of-line     # Home
+bindkey '^[[1~'   beginning-of-line     # Home (tmux)
+bindkey '^[[F'    end-of-line           # End
+bindkey '^[[4~'   end-of-line           # End (tmux)
+bindkey '^[[3~'   delete-char           # Delete
+bindkey '^[[3;5~' kill-word             # Ctrl-Delete
+bindkey '^H'      backward-kill-word    # Ctrl-Backspace
+# Word jumps stop at / . - like bash, instead of skipping whole paths.
+WORDCHARS='_'
+
 # ── Functions ─────────────────────────────────────────────────────────
 # Render a markdown file to HTML and open it in the browser.
 md() {
